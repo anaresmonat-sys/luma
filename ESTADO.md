@@ -8,7 +8,8 @@ Hallazgos: 1 persona nueva (24-nov) eligió plan y no llegó ningún aviso de co
 anuales como mensuales (el código de oferta no contiene «anual») y un aviso sin oferta pisaba el plan guardado. Ahora
 lib/plan-hotmart.ts decide por el código de oferta y devuelve null si no lo sabe. tsc ✓ 100 pruebas ✓ build ✓. Sin
 cambios en la base. Falta confirmarlo con una compra anual real.
-28-nov título ELEGIDO por ella y puesto en local (SIN publicar, espera «publica»): «3 días gratis en el maravilloso
+28-nov PUBLICADO (53cc963, verificado en producción) todo el ajuste de planes; las notas «SIN publicar» de abajo ya
+quedaron publicadas. Título ELEGIDO por ella: «3 días gratis en el maravilloso
 mundo de LUMA». tsc ✓ 100 pruebas ✓ build ✓.
 28-nov (SIN publicar) seguía apretado: caja fija más baja (151→113px, botón 44px), aviso de moneda movido a la nota bajo
 los planes y más aire arriba. Propuso título «3 días para adentrarte en el maravilloso mundo de LUMA»: le recomendé
