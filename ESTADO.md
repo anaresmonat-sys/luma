@@ -1,6 +1,6 @@
 # ESTADO — LUMA (nombre de trabajo)
 Última actualización: 2026-11-26 | Fase: lanzamiento orgánico en redes (desde 20-nov)
-🔧 30-nov (SIN commitear ni publicar, espera «publica»): la carta del día mostró «Как» (cirílico) por «As». Añadido
+🔧 30-nov PUBLICADO (2dba38a, verificado en producción; falta que ella haga una lectura real): la carta del día mostró «Как» (cirílico) por «As». Añadido
 lib/alfabeto-ia.ts (segundo intento si aparece otro alfabeto, en las 6 rutas con IA) + regla en REGLA_DE_IDIOMA; rótulo
 sin «AS · AS» (etiquetaDeCarta). tsc ✓ 107 pruebas ✓ build ✓; sin prueba con IA real.
 📊 Última revisión de LUMA: 2026-11-30 (pedida AL EMPEZAR cada conversación). Del 26 al 30: web y planes responden;
