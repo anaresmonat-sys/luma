@@ -3,6 +3,8 @@
 🔧 30-nov PUBLICADO (2dba38a, verificado en producción; falta que ella haga una lectura real): la carta del día mostró «Как» (cirílico) por «As». Añadido
 lib/alfabeto-ia.ts (segundo intento si aparece otro alfabeto, en las 6 rutas con IA) + regla en REGLA_DE_IDIOMA; rótulo
 sin «AS · AS» (etiquetaDeCarta). tsc ✓ 107 pruebas ✓ build ✓; sin prueba con IA real.
+🎵 30-nov: ella ya puso el enlace en Instagram (llegan registros f=instagram). TikTok pide 1.000 seguidores: creada
+dirección corta app/tt (tuluma.app/tt → /?f=tiktok), probada en local, SIN publicar (espera «publica»).
 📊 Última revisión de LUMA: 2026-11-30 (pedida AL EMPEZAR cada conversación). Del 26 al 30: web y planes responden;
 0 cuentas nuevas, 0 ventas, 0 errores, 0 sugerencias, 0 cancelaciones pendientes, IA 0,06 US$. 29-nov: un recorrido de
 inicio completo con primera lectura, sin ver planes. 28-nov: ráfagas de visitas (probables pruebas/recargas). Sigue
