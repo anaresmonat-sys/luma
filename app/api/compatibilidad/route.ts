@@ -13,6 +13,7 @@ import { limiteExcedido, identificadorDePeticion } from '@/lib/rate-limit';
 import { topeDiarioIAExcedido, idUsuarioOpcional } from '@/lib/tope-ia';
 import { SIGNOS_ZODIACO } from '@/lib/zodiaco';
 import { sinergiaEntre } from '@/lib/sinergia-signos';
+import { crearMensajeLimpio } from '@/lib/alfabeto-ia';
 
 // Auditoría de seguridad, 2026-09-23: mismo caso que /api/numerologia —
 // signo1/signo2 llegaban como texto libre sin validar contra los 12 signos reales.
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
 
   try {
     const client = clienteAnthropic();
-    const respuesta = await client.messages.create({
+    const respuesta = await crearMensajeLimpio(client, {
       model: AI_MODEL,
       // Sin "pensar" antes de responder: el modelo gastaba todo max_tokens en un bloque de razonamiento y
       // devolvía el texto cortado o vacío (visto en Tarot 3 cartas y en Descifrar, 2026-10-13).

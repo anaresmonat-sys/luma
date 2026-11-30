@@ -167,6 +167,12 @@ export function citaDeCarta({ carta, invertida }: CartaExtraida): string {
   return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
 }
 
+/** Rótulo bajo la carta: «I · El Mago», pero «As de Espadas» a secas cuando el nombre ya empieza por su número. */
+export function etiquetaDeCarta(numero: string, nombre: string): string {
+  if (!numero || nombre.toLowerCase().startsWith(`${numero.toLowerCase()} `)) return nombre;
+  return `${numero} · ${nombre}`;
+}
+
 /** Numeral de una carta del mazo (p. ej. «X» para La Rueda de la Fortuna), para rotularla como el resto de las cartas. */
 export function numeralDeCarta(id: string): string {
   return MAZO_TAROT.find((c) => c.id === id)?.numero ?? '';

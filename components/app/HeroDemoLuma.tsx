@@ -6,6 +6,7 @@
 // analizador: tokens de components/landing/tokens.css.
 
 import { motion, useReducedMotion } from 'motion/react';
+import { etiquetaDeCarta } from '@/lib/tarotDeck';
 
 export function CartaSacerdotisa({
   animar = true,
@@ -114,7 +115,7 @@ export function CartaSacerdotisa({
     {imagen && (
       <div className="mt-8 max-w-[16rem] text-center [@media(min-height:721px)_and_(max-height:840px)]:mt-5 [@media(min-height:621px)_and_(max-height:720px)]:mt-3 [@media(max-height:620px)]:mt-1">
         <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
-          {numero} · {nombre}
+          {etiquetaDeCarta(numero, nombre)}
           {invertida ? ' (invertida)' : ''}
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)] [@media(max-height:620px)]:hidden">{cita}</p>

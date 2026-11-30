@@ -1,5 +1,12 @@
 # ESTADO — LUMA (nombre de trabajo)
 Última actualización: 2026-11-26 | Fase: lanzamiento orgánico en redes (desde 20-nov)
+🔧 30-nov (SIN commitear ni publicar, espera «publica»): la carta del día mostró «Как» (cirílico) por «As». Añadido
+lib/alfabeto-ia.ts (segundo intento si aparece otro alfabeto, en las 6 rutas con IA) + regla en REGLA_DE_IDIOMA; rótulo
+sin «AS · AS» (etiquetaDeCarta). tsc ✓ 107 pruebas ✓ build ✓; sin prueba con IA real.
+📊 Última revisión de LUMA: 2026-11-30 (pedida AL EMPEZAR cada conversación). Del 26 al 30: web y planes responden;
+0 cuentas nuevas, 0 ventas, 0 errores, 0 sugerencias, 0 cancelaciones pendientes, IA 0,06 US$. 29-nov: un recorrido de
+inicio completo con primera lectura, sin ver planes. 28-nov: ráfagas de visitas (probables pruebas/recargas). Sigue
+sin llegar ninguna visita con ?f=. Aviso Hotmart del 29 «refunded->active» ignorado correctamente.
 🔄 CHECKPOINT 2026-11-26 — revisión de cifras (20 al 26-nov): 18 visitas, 1 cuenta nueva, 0 ventas, 0 errores, IA 0,09 US$;
 NINGUNA visita con código de red (?f=). Parte de las visitas puede ser propia o de pruebas. Publicado hasta 2a5aa22 (commits
 de documentación sin subir). Claves de Anthropic cerradas. Próximo: confirmar que los enlaces de los perfiles llevan el código.

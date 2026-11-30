@@ -12,6 +12,7 @@ import { limiteExcedido, identificadorDePeticion } from '@/lib/rate-limit';
 import { topeDiarioIAExcedido, idUsuarioOpcional } from '@/lib/tope-ia';
 import { controlarAccesoGratis } from '@/lib/prueba-servidor';
 import { MAZO_TAROT } from '@/lib/tarotDeck';
+import { crearMensajeLimpio } from '@/lib/alfabeto-ia';
 
 // Auditoría de seguridad, 2026-09-23: `arcano` llegaba como texto libre sin
 // tope — alguien llamando a esta ruta directamente (sin pasar por la UI)
@@ -154,7 +155,7 @@ export async function POST(request: Request) {
 
   try {
     const client = clienteAnthropic();
-    const respuesta = await client.messages.create({
+    const respuesta = await crearMensajeLimpio(client, {
       model: AI_MODEL,
       // Sin "pensar" antes de responder: el modelo gastaba todo max_tokens en un bloque de razonamiento y
       // devolvía el texto cortado o vacío (visto en Tarot 3 cartas y en Descifrar, 2026-10-13).
