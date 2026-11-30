@@ -826,7 +826,7 @@ sabemos / qué observamos / posible riesgo / pregunta para ti / qué podrías re
   [veredicto:paywall] 30-nov ronda 27 (publicada): NO LISTA 31/40 · 14/20 · copy 16/20 (copy ya cumple). Importante:
   la pantalla dice «Todo LUMA» pero hay topes diarios y de gasto (lib/limite-persona.ts) no explicados ahí; falta
   «Pago seguro con Hotmart», medio de pago, cómo cancelar y desde cuándo cuenta la garantía.
-  [veredicto:paywall] 30-nov ronda 28 (correcciones hechas en local, SIN commitear ni publicar, espera «publica»):
+  [veredicto:paywall] 30-nov ronda 28, PUBLICADA (1f36aa0, verificada en producción); precios se quedan en US$ (decisión de ella):
   NO LISTA 32/40 · 14/20 · copy 16/20. Hecho: límites en la pantalla y en Términos (#limites, avisar a la abogada),
   medio de pago y cancelación en la línea de la prueba, tarjetas iguales, ejemplo legible, mensaje de tope de prueba
   corregido. Quedan: ejemplo tapado, garantía sin decir «devolvemos el dinero», enlaces que sacan de la pantalla,
