@@ -820,9 +820,9 @@ sabemos / qué observamos / posible riesgo / pregunta para ti / qué podrías re
 - [veredicto:paywall] 30-nov ronda 26: NO LISTA 29/40 · 14/20 · copy 14/20 (bajó de 33·15). Defectos: precio mensual tapado a
   360×640; la barra no dice cuánto se cobra según el plan; título sin beneficio (elección de la dueña); «Ahorras 3 meses»
   redondea hacia arriba (29,89 vs 29,97); botón 44px (mínimo 48). Ella eligió corregir TODO (con título del revisor):
-  hecho en local (SIN commitear ni publicar): planes en 2 columnas, cobro según plan junto al botón, «casi 3 meses»,
-  botón 48px, ejemplo de análisis, título «3 días gratis para entender qué pasa y qué responder». tsc ✓ build ✓; falta
-  su visto bueno y volver a puntuar.
+  PUBLICADO 30-nov (9dc2462, verificado en producción): planes en 2 columnas, cobro según plan junto al botón, «casi 3 meses»,
+  botón 48px, ejemplo de análisis, título «3 días gratis para entender qué pasa y qué responder». tsc ✓ build ✓;
+  eligió publicar y puntuar DESPUÉS (falta volver a pasar el revisor).
 - [tope-ia] `lib/tope-ia.ts` — freno de gasto GLOBAL de IA en $5 USD/día (toda la app junta, no por
   persona), vía `AI_DAILY_BUDGET_USD`. Con poco tráfico no se nota, pero cuando haya clientes reales
   pagando podría cortarle el acceso a quien ya pagó (el freno no distingue plan activo de prueba
