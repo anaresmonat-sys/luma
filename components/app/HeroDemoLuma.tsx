@@ -125,7 +125,8 @@ export function CartaSacerdotisa({
   );
 }
 
-export function FilaAnalisis({ color, titulo, texto }: { color: string; titulo: string; texto: string }) {
+export function FilaAnalisis({ color, titulo, texto, legible = false }: { color: string; titulo: string; texto: string; legible?: boolean }) {
+  const letra = legible ? 'text-sm' : 'text-[11.5px]';
   return (
     <div className="flex gap-2.5">
       <span
@@ -134,8 +135,8 @@ export function FilaAnalisis({ color, titulo, texto }: { color: string; titulo: 
         style={{ background: color, boxShadow: `0 0 8px color-mix(in oklab, ${color} 60%, transparent)` }}
       />
       <div>
-        <p className="text-[11.5px] font-bold text-[var(--text-primary)]">{titulo}</p>
-        <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--text-secondary)]">{texto}</p>
+        <p className={`${letra} font-bold text-[var(--text-primary)]`}>{titulo}</p>
+        <p className={`mt-0.5 ${letra} leading-snug text-[var(--text-secondary)]`}>{texto}</p>
       </div>
     </div>
   );
@@ -145,7 +146,10 @@ export function TarjetaEjemplo({
   rotulo = 'Ejemplo',
   mensaje,
   filas,
+  legible = false,
 }: {
+  /** Letra de 14px, para donde el ejemplo es parte de la venta (planes). */
+  legible?: boolean;
   rotulo?: string;
   mensaje: string;
   filas: { color: string; titulo: string; texto: string }[];
@@ -156,13 +160,13 @@ export function TarjetaEjemplo({
       style={{ background: 'var(--surface)', boxShadow: 'var(--shadow-card)' }}
     >
       <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">{rotulo}</p>
-      <p className="mt-2 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-3 py-2 text-[11.5px] leading-snug text-[var(--text-primary)]">
+      <p className={`mt-2 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-3 py-2 ${legible ? 'text-sm' : 'text-[11.5px]'} leading-snug text-[var(--text-primary)]`}>
         {mensaje}
       </p>
       <div className="my-3 h-px bg-[color-mix(in_oklab,var(--text-tertiary)_22%,transparent)]" />
       <div className="flex flex-col gap-3">
         {filas.map((f) => (
-          <FilaAnalisis key={f.titulo} {...f} />
+          <FilaAnalisis key={f.titulo} {...f} legible={legible} />
         ))}
       </div>
     </div>
@@ -176,9 +180,10 @@ const FILAS_HERO = [
 ];
 
 /** La muestra «Ejemplo» de descifrar una conversación: la misma en la página de ventas y en los planes. */
-export function EjemploAnalisis() {
+export function EjemploAnalisis({ legible = false }: { legible?: boolean }) {
   return (
     <TarjetaEjemplo
+      legible={legible}
       mensaje="Él: no quiero nada serio ahora mismo. Pero el finde te veo, ¿no? Y no me gusta que salgas con el grupo ese."
       filas={FILAS_HERO}
     />

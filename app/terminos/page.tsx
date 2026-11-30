@@ -4,7 +4,7 @@ export const metadata = { title: 'Términos — LUMA' };
 
 export default function Page() {
   return (
-    <PaginaLegal titulo="Términos" actualizado="23 de septiembre de 2026">
+    <PaginaLegal titulo="Términos" actualizado="30 de noviembre de 2026">
       <p>
         Al usar LUMA aceptas estos términos. Los escribimos en lenguaje simple para que sepas exactamente qué esperar
         — si algo no te queda claro, escríbenos a{' '}
@@ -41,6 +41,24 @@ export default function Page() {
           <a href="/reembolsos">Política de Reembolsos</a> explica cuándo puedes pedir tu dinero de vuelta.
         </li>
       </ul>
+
+      <h2 id="limites">Límites de uso</h2>
+      <p>
+        Las funciones con inteligencia artificial tienen un máximo por persona, para cuidar la calidad y el costo del
+        servicio. No pagas por mensaje. Cada día puedes hacer hasta:
+      </p>
+      <ul>
+        <li>3 tiradas de tarot.</li>
+        <li>30 mensajes con el coach.</li>
+        <li>8 conversaciones descifradas.</li>
+        <li>10 reflexiones del diario.</li>
+      </ul>
+      <p>
+        Además hay un máximo de uso total en 24 horas y en 30 días, y otro para los días de prueba. Con un uso muy
+        intenso puedes llegar a ellos antes que a los números de arriba. Si ocurre, la app te avisa y recuperas el uso
+        al pasar el tiempo (o al terminar la prueba). Si tienes dudas, escríbenos a{' '}
+        <a href="mailto:soporte@tuluma.app">soporte@tuluma.app</a>.
+      </p>
 
       <h2>Lo que escribes y lo que la IA te responde</h2>
       <p>

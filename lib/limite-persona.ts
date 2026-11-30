@@ -9,18 +9,12 @@
 // no tiene tope. Disponibilidad primero: si algo falla al consultar, no se bloquea.
 
 import { clienteAdminSupabase } from '@/lib/supabase/admin';
+import { USOS_POR_DIA } from '@/lib/limites-uso';
 
 const TOPE_DIA_USD = 0.2;
 const TOPE_MES_USD = 1.6; // 20 % de lo que realmente queda del plan mensual tras Hotmart (≈ 8,00 de 9,99)
 const TOPE_PRUEBA_USD = 0.4;
 const DIAS_PRUEBA = 4;
-
-const USOS_POR_DIA: Record<string, number> = {
-  tarot: 3,
-  coach: 30,
-  descifrar: 8,
-  diario: 10,
-};
 
 // Antes (2026-10-22) el tarot era 1 tirada al día durante la prueba. CAMBIADO el 2026-11-13 por la dueña: quien tiene un plan
 // activo ya dio sus datos de pago (la prueba de Hotmart lleva tarjeta), así que NO es la persona que prueba sin dar nada
@@ -98,7 +92,7 @@ export async function topePersonaExcedido(usuarioId: string | null, feature: str
       return ahora - creada < DIAS_PRUEBA * 24 * HORA_MS;
     });
     if (enPrueba && costoPrueba >= TOPE_PRUEBA_USD) {
-      return 'Ya probaste mucho de LUMA en estos días de prueba. Mañana sigues, y con tu plan activo tendrás todo el mes.';
+      return 'Ya probaste mucho de LUMA en estos días de prueba. Cuando termine la prueba, sigues con el uso normal de tu plan.';
     }
     const maxDia = (enPrueba ? USOS_POR_DIA_PRUEBA[feature] : undefined) ?? USOS_POR_DIA[feature] ?? Infinity;
     if (feature === 'tarot' && usosFuncion >= maxDia) {

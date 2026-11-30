@@ -14,7 +14,7 @@
 // FICHA-ARTE (Ronda #4) exceptúa del emoji ('‹ volver, ✕ cerrar'). Coherente
 // con cómo la landing (ya LISTA, 8 rondas) resolvió el mismo tipo de ícono.
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { X, ShieldCheck, Loader2 } from 'lucide-react';
 import { CheckCustom, Hairline } from '@/components/landing/ui';
@@ -33,22 +33,24 @@ const PLAN_ANUAL: PlanPaywall = {
   id: 'anual',
   nombre: 'Anual',
   badge: 'RECOMENDADO',
-  precioMes: 'US$7,50*',
-  sufijo: '/mes aprox.',
-  totalAnual: `Primer cobro al día ${TRIAL_DIAS}: US$89,99/año*`,
+  precioMes: 'US$89,99',
+  sufijo: '/año',
+  descomposicionDia: '≈ US$7,50 al mes',
+  totalAnual: `Primer cobro: día ${TRIAL_DIAS}`,
   ahorro: 'Ahorras casi 3 meses',
 };
 
 const PLAN_MENSUAL: PlanPaywall = {
   id: 'mensual',
   nombre: 'Mensual',
-  precioMes: 'US$9,99*',
-  totalAnual: `Primer cobro al día ${TRIAL_DIAS}: US$9,99/mes*`,
+  precioMes: 'US$9,99',
+  descomposicionDia: 'Se cobra cada mes',
+  totalAnual: `Primer cobro: día ${TRIAL_DIAS}`,
 };
 
 const PRECIO_TEXTO: Record<'anual' | 'mensual', string> = {
-  anual: 'US$89,99/año*',
-  mensual: 'US$9,99/mes*',
+  anual: 'US$89,99/año',
+  mensual: 'US$9,99/mes',
 };
 
 // Fallback honesto cuando no hay respuestas del onboarding (llegó directo a /paywall):
@@ -105,20 +107,29 @@ export default function PaywallLuma() {
     registrarEventoUnaVez('paywall_visto');
   }, []);
 
+  // La X vuelve a la pantalla anterior si la persona llegó desde LUMA; «Ahora no» sigue llevando a la portada.
+  const volver = (e: MouseEvent) => {
+    if (window.history.length > 1 && document.referrer.startsWith(window.location.origin)) {
+      e.preventDefault();
+      window.history.back();
+    }
+  };
+
   const beneficios = respuestas ? beneficiosPlan(respuestas) : BENEFICIOS_GENERICOS;
 
   return (
     <div className="flex min-h-dvh flex-col [font-family:var(--font-body)]">
-      {/* Header: X (44px, sale a /) + marca — nunca oculta/retardada (C5) */}
+      {/* Header: X (44px, vuelve atrás) + marca — nunca oculta/retardada (C5) */}
       <div className="sticky top-0 z-20 grid h-14 grid-cols-[1fr_auto_1fr] items-center bg-[var(--bg)]/90 px-3 backdrop-blur-md">
         <a
           href="/"
-          aria-label="Cerrar"
+          aria-label="Volver"
+          onClick={volver}
           className="flex size-11 items-center justify-center rounded-[var(--radius-button)] text-[var(--text-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <X size={20} strokeWidth={2} aria-hidden="true" />
         </a>
-        <span className="justify-self-center text-[13px] font-semibold tracking-[0.04em] text-[var(--accent-lite)] [font-family:var(--font-display)]">
+        <span className="justify-self-center text-[13px] font-semibold tracking-[0.3em] text-[var(--accent-lite)] [font-family:var(--font-display)]">
           LUMA
         </span>
         {/* Salida siempre visible: quien ya pagó no tiene que bajar para encontrar por dónde entrar */}
@@ -137,7 +148,7 @@ export default function PaywallLuma() {
           initial={{ opacity: 0, y: reduce ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0.2 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="flex justify-center [@media(max-height:700px)]:hidden"
+          className="flex justify-center [@media(max-height:880px)]:hidden"
         >
           <div className="h-14 scale-[0.27] [transform-origin:top]">
             <CartaSacerdotisa animar={false} />
@@ -150,7 +161,7 @@ export default function PaywallLuma() {
         <div className="luma-fade-in mt-2 sm:mt-4">
           {lecturaUsada && (
             <p className="mb-3 rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--accent)_40%,transparent)] bg-[color-mix(in_oklab,var(--accent)_10%,transparent)] px-3 py-2 text-[13px] font-semibold leading-snug text-[var(--text-primary)]">
-              Ya usaste tu lectura gratis. Con los {TRIAL_DIAS} días de prueba tienes LUMA completa.
+              Ya usaste tu lectura gratis. Con los {TRIAL_DIAS} días de prueba sigues usando LUMA.
             </p>
           )}
           <h1 className="text-balance text-[28px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)]">
@@ -205,16 +216,16 @@ export default function PaywallLuma() {
             onSeleccionar={setSeleccionado}
           />
           <p className="mt-2 text-center text-[13px] leading-snug text-[var(--text-secondary)]">
-            * Precios en US$. Al pagar verás el total en tu moneda, con impuestos.
+            Precios en US$. Al pagar verás el total en tu moneda, con impuestos.
           </p>
         </motion.div>
 
         {/* Muestra de lo que entrega LUMA (la misma de la página de ventas), rotulada como ejemplo */}
-        <div className="mt-8 flex flex-col items-center">
-          <p className="mb-3 self-start text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+        <div className="mt-4 flex flex-col items-center sm:mt-8">
+          <p className="mb-2 self-start text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
             Así te responde LUMA
           </p>
-          <EjemploAnalisis />
+          <EjemploAnalisis legible />
         </div>
 
         {/* Visual del valor: TIMELINE del trial (default C4) — responde por qué ahora / puedo cancelar.
@@ -282,7 +293,7 @@ export default function PaywallLuma() {
               }
             }}
             whileTap={abriendoPago ? undefined : { scale: 0.97 }}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--accent)] text-[15px] font-semibold text-[var(--bg)] shadow-[0_8px_30px_color-mix(in_oklab,var(--accent)_25%,transparent)] transition-opacity [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-70"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] bg-gradient-to-b from-[var(--accent-lite)] to-[var(--accent)] text-[15px] font-bold text-[var(--bg)] shadow-[0_8px_30px_color-mix(in_oklab,var(--accent)_25%,transparent)] transition-opacity [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-70"
           >
             {abriendoPago ? (
               <span className="flex items-center gap-2" role="status">
@@ -295,7 +306,11 @@ export default function PaywallLuma() {
           </motion.button>
           {errorPago && (
             <p role="alert" className="mt-2 text-center text-[13px] font-semibold leading-snug text-[var(--an-risk)]">
-              El pago tarda más de lo normal. Toca de nuevo el botón o escríbenos a soporte@tuluma.app.
+              El pago tarda más de lo normal. Toca de nuevo el botón o escríbenos a{' '}
+              <a href="mailto:soporte@tuluma.app" className="underline underline-offset-4">
+                soporte@tuluma.app
+              </a>
+              .
             </p>
           )}
           {/* Antes de saltar a Hotmart: allí se ve primero el total en moneda local (los días gratis quedan más abajo) */}
@@ -303,7 +318,7 @@ export default function PaywallLuma() {
             Hoy no pagas nada. Día {TRIAL_DIAS}: <PrecioAnimado texto={PRECIO_TEXTO[seleccionado]} />
           </p>
           <p className="text-center text-[13px] leading-snug text-[var(--text-secondary)]">
-            Cancela antes y no pagas. Sin cobro por mensaje.
+            Cancela antes y no pagas. Pago seguro con Hotmart.
           </p>
           <p className="mt-1 text-center text-[13px] font-semibold leading-snug text-[var(--text-secondary)]">
             <ShieldCheck size={16} aria-hidden="true" className="mr-1 inline align-[-3px] text-[var(--accent-lite)]" />
@@ -311,7 +326,7 @@ export default function PaywallLuma() {
               Garantía LUMA de 15 días
             </a>
             {' · '}
-            <span className="whitespace-nowrap">Pago seguro</span>
+            <span className="whitespace-nowrap">Sin cobro por mensaje</span>
           </p>
         </div>
       </div>

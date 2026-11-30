@@ -822,7 +822,15 @@ sabemos / qué observamos / posible riesgo / pregunta para ti / qué podrías re
   redondea hacia arriba (29,89 vs 29,97); botón 44px (mínimo 48). Ella eligió corregir TODO (con título del revisor):
   PUBLICADO 30-nov (9dc2462, verificado en producción): planes en 2 columnas, cobro según plan junto al botón, «casi 3 meses»,
   botón 48px, ejemplo de análisis, título «3 días gratis para entender qué pasa y qué responder». tsc ✓ build ✓;
-  eligió publicar y puntuar DESPUÉS (falta volver a pasar el revisor).
+  eligió publicar y puntuar DESPUÉS.
+  [veredicto:paywall] 30-nov ronda 27 (publicada): NO LISTA 31/40 · 14/20 · copy 16/20 (copy ya cumple). Importante:
+  la pantalla dice «Todo LUMA» pero hay topes diarios y de gasto (lib/limite-persona.ts) no explicados ahí; falta
+  «Pago seguro con Hotmart», medio de pago, cómo cancelar y desde cuándo cuenta la garantía.
+  [veredicto:paywall] 30-nov ronda 28 (correcciones hechas en local, SIN commitear ni publicar, espera «publica»):
+  NO LISTA 32/40 · 14/20 · copy 16/20. Hecho: límites en la pantalla y en Términos (#limites, avisar a la abogada),
+  medio de pago y cancelación en la línea de la prueba, tarjetas iguales, ejemplo legible, mensaje de tope de prueba
+  corregido. Quedan: ejemplo tapado, garantía sin decir «devolvemos el dinero», enlaces que sacan de la pantalla,
+  fecha real de cobro, rasgo visual propio.
 - [tope-ia] `lib/tope-ia.ts` — freno de gasto GLOBAL de IA en $5 USD/día (toda la app junta, no por
   persona), vía `AI_DAILY_BUDGET_USD`. Con poco tráfico no se nota, pero cuando haya clientes reales
   pagando podría cortarle el acceso a quien ya pagó (el freno no distingue plan activo de prueba

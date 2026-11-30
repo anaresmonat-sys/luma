@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { USOS_POR_DIA } from '@/lib/limites-uso';
 
 const DURACION_CONTEO_MS = 400;
 
@@ -61,14 +62,30 @@ export function PrecioAnimado({ texto }: { texto: string }) {
 export function TimelineTrial({ diasPrueba, precioTexto }: { diasPrueba: number; precioTexto: string }) {
   const reduce = useReducedMotion();
   const nodos = [
-    { estado: 'hecho' as const, titulo: 'Hoy — acceso completo', detalle: 'Todo LUMA, desde hoy' },
+    {
+      estado: 'hecho' as const,
+      titulo: 'Hoy — empiezas tu prueba',
+      detalle: (
+        <>
+          Descifrar, coach, tarot y diario, desde hoy. Con{' '}
+          <a href="/terminos#limites" className="underline underline-offset-4">
+            límites diarios de uso
+          </a>{' '}
+          (por ejemplo, {USOS_POR_DIA.tarot} tiradas de tarot).
+        </>
+      ),
+    },
     // Honesto: no se promete ningún aviso por correo mientras no exista (2026-10-18). Solo lo que es cierto: no se cobra nada durante la prueba y se puede cancelar.
-    { estado: 'hecho' as const, titulo: `Hasta el día ${diasPrueba} — sin cobro`, detalle: `Cancela cuando quieras: sigues con tu prueba hasta el día ${diasPrueba}` },
+    {
+      estado: 'pendiente' as const,
+      titulo: `Hasta el día ${diasPrueba} — sin cobro`,
+      detalle: `Hotmart te pide un medio de pago, pero no se cobra. Cancelas en Más → Cancelar mi plan y sigues con tu prueba hasta el día ${diasPrueba}.`,
+    },
     { estado: 'pendiente' as const, titulo: (
         <>
           Día {diasPrueba} — 1er cobro: <PrecioAnimado texto={precioTexto} />
         </>
-      ), detalle: 'Si no cancelas antes' },
+      ), detalle: 'Si no cancelaste antes. Garantía de 15 días desde que empiezas tu prueba.' },
   ];
 
   return (
@@ -81,7 +98,8 @@ export function TimelineTrial({ diasPrueba, precioTexto }: { diasPrueba: number;
               aria-hidden="true"
               className="absolute left-[11px] top-[24px] -bottom-[22px] w-[2px] origin-top bg-[color-mix(in_oklab,var(--accent)_45%,transparent)]"
               initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, amount: 0.8 }}
               transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : i * 0.25, ease: [0.16, 1, 0.3, 1] }}
             />
           )}
