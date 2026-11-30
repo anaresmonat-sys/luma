@@ -42,7 +42,7 @@ function Card({
       animate={seleccionado && !reduce ? { scale: [1, 1.025, 1] } : { scale: 1 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
       whileTap={{ scale: 0.98 }}
-      className={`relative w-full rounded-[var(--radius-card)] border p-4 text-left sm:flex sm:flex-col sm:justify-start transition-colors duration-150 [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+      className={`relative w-full rounded-[var(--radius-card)] flex flex-col justify-start border p-3 text-left sm:p-4 transition-colors duration-150 [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
         seleccionado
           ? 'border-transparent bg-[color-mix(in_oklab,var(--accent)_7%,transparent)] shadow-[0_12px_32px_color-mix(in_oklab,var(--accent)_18%,transparent)]'
           : 'border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)]'
@@ -78,7 +78,7 @@ function Card({
           <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">{plan.nombre}</h3>
         </span>
       </div>
-      <p className="mt-2 flex items-baseline gap-1">
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-1">
         <span className="text-[24px] font-bold leading-none tabular-nums text-[var(--text-primary)] [font-family:var(--font-display)]">
           {plan.precioMes.replace(/\*$/, '')}
           {plan.precioMes.endsWith('*') && (
@@ -111,7 +111,7 @@ export function PlanCards({
     <div
       role="radiogroup"
       aria-label="Elige tu plan"
-      className="flex flex-col gap-3 sm:grid sm:grid-cols-2"
+      className="grid grid-cols-2 gap-2 sm:gap-3"
       onKeyDown={(e) => {
         if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
         e.preventDefault();

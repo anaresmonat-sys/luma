@@ -19,7 +19,7 @@ function partirPrecio(texto: string): { antes: string; valor: number; despues: s
 }
 
 /** El precio «cuenta» hasta el nuevo valor cada vez que cambia de plan; con reduced-motion aparece directo. */
-function PrecioAnimado({ texto }: { texto: string }) {
+export function PrecioAnimado({ texto }: { texto: string }) {
   const reduce = useReducedMotion();
   const partes = partirPrecio(texto);
   const destino = partes?.valor ?? null;

@@ -19,11 +19,11 @@ import { motion, useReducedMotion } from 'motion/react';
 import { X, ShieldCheck, Loader2 } from 'lucide-react';
 import { CheckCustom, Hairline } from '@/components/landing/ui';
 import { MarkedCopy } from '@/components/landing/MarkedCopy';
-import { TimelineTrial } from '@/components/paywall/Timeline';
+import { PrecioAnimado, TimelineTrial } from '@/components/paywall/Timeline';
 import { PlanCards, type PlanPaywall } from '@/components/paywall/PlanCards';
 import { leerRespuestas } from '@/lib/almacenamiento-onboarding';
 import { beneficiosPlan, type Respuestas } from '@/app/onboarding/flujo';
-import { CartaSacerdotisa } from '@/components/app/HeroDemoLuma';
+import { CartaSacerdotisa, EjemploAnalisis } from '@/components/app/HeroDemoLuma';
 import { registrarEvento, registrarEventoUnaVez } from '@/lib/registrar-evento';
 import { checkoutHotmart } from '@/lib/hotmart-links';
 
@@ -35,15 +35,15 @@ const PLAN_ANUAL: PlanPaywall = {
   badge: 'RECOMENDADO',
   precioMes: 'US$7,50*',
   sufijo: '/mes aprox.',
-  descomposicionDia: 'Menos de US$0,25 al día',
   totalAnual: `Primer cobro al día ${TRIAL_DIAS}: US$89,99/año*`,
-  ahorro: 'Ahorras 3 meses frente al plan mensual',
+  ahorro: 'Ahorras casi 3 meses',
 };
 
 const PLAN_MENSUAL: PlanPaywall = {
   id: 'mensual',
   nombre: 'Mensual',
   precioMes: 'US$9,99*',
+  totalAnual: `Primer cobro al día ${TRIAL_DIAS}: US$9,99/mes*`,
 };
 
 const PRECIO_TEXTO: Record<'anual' | 'mensual', string> = {
@@ -130,7 +130,7 @@ export default function PaywallLuma() {
         </a>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[480px] sm:max-w-[640px] flex-1 flex-col px-5 pb-32 pt-4 sm:pt-8">
+      <div className="mx-auto flex w-full max-w-[480px] sm:max-w-[640px] flex-1 flex-col px-5 pb-40 pt-4 sm:pt-8 max-sm:[@media(max-height:700px)]:pt-0">
         {/* Dispositivo ownable de FICHA-ARTE — repite el motivo del funnel (Hero,
             Casos, PlanListo), en tamaño reducido y sin animación de entrada. */}
         <motion.div
@@ -144,8 +144,8 @@ export default function PaywallLuma() {
           </div>
         </motion.div>
 
-        {/* Headline elegido por la dueña (28-nov): tono de magia + «gratis». Lo concreto lo explican los beneficios de
-            justo debajo; el subtítulo mantiene la escena del avatar. */}
+        {/* Headline (30-nov, elegido por la dueña tras la revisión): dice qué problema resuelve; el subtítulo mantiene la
+            escena del avatar. */}
         {/* Fundido con CSS puro: el título es el LCP y no debe esperar a que cargue el JavaScript (38) */}
         <div className="luma-fade-in mt-2 sm:mt-4">
           {lecturaUsada && (
@@ -154,7 +154,7 @@ export default function PaywallLuma() {
             </p>
           )}
           <h1 className="text-balance text-[28px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)]">
-            <MarkedCopy text={`${TRIAL_DIAS} días gratis en el [acento]maravilloso mundo de LUMA[/acento]`} />
+            <MarkedCopy text={`${TRIAL_DIAS} días gratis para [acento]entender qué pasa[/acento] y qué responder`} />
           </h1>
           {/* Ancla emocional de FICHA-AVATAR (se repite landing+onboarding+paywall):
               "obsesionada mirando el teléfono" → "en 1 minuto entiendes qué pasa" */}
@@ -168,7 +168,7 @@ export default function PaywallLuma() {
           initial={{ opacity: 0, y: reduce ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0.2 : 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          className={`mt-4 flex flex-col gap-2 sm:mt-6 sm:gap-3 ${listo ? '' : 'invisible'}`}
+          className={`mt-4 flex flex-col gap-2 sm:mt-6 sm:gap-3 max-sm:[@media(max-height:700px)]:mt-3 max-sm:[@media(max-height:700px)]:gap-1 ${listo ? '' : 'invisible'}`}
         >
           {beneficios.map((b, i) => (
             <li key={i} className="flex items-start gap-3 text-[14px] leading-snug text-[var(--text-primary)]">
@@ -183,7 +183,7 @@ export default function PaywallLuma() {
           initial={{ opacity: 0, y: reduce ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0.2 : 0.4, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-4 sm:mt-8"
+          className="relative mt-4 sm:mt-8 max-sm:[@media(max-height:700px)]:mt-4"
         >
           {/* 2º resplandor: la página es larga y el bloom del body (fijo, cerca
               del header) no llega hasta aquí — sin esto la mitad inferior se
@@ -208,6 +208,14 @@ export default function PaywallLuma() {
             * Precios en US$. Al pagar verás el total en tu moneda, con impuestos.
           </p>
         </motion.div>
+
+        {/* Muestra de lo que entrega LUMA (la misma de la página de ventas), rotulada como ejemplo */}
+        <div className="mt-8 flex flex-col items-center">
+          <p className="mb-3 self-start text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+            Así te responde LUMA
+          </p>
+          <EjemploAnalisis />
+        </div>
 
         {/* Visual del valor: TIMELINE del trial (default C4) — responde por qué ahora / puedo cancelar.
             Micro-encabezado propio para no leerse como el mismo componente que
@@ -251,7 +259,7 @@ export default function PaywallLuma() {
 
       {/* CTA fijo al fondo: siempre a la vista desde la primera pantalla (ronda 6 del revisor).
           Va fuera de los bloques animados porque un transform rompe position:fixed. */}
-      <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[var(--bg)] from-80% to-transparent pb-2 pt-3">
+      <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[var(--bg)] from-90% to-transparent pb-2 pt-3">
         <div className="mx-auto w-full max-w-[480px] px-5">
           <motion.button
             type="button"
@@ -274,7 +282,7 @@ export default function PaywallLuma() {
               }
             }}
             whileTap={abriendoPago ? undefined : { scale: 0.97 }}
-            className="flex h-11 w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--accent)] text-[15px] font-semibold text-[var(--bg)] shadow-[0_8px_30px_color-mix(in_oklab,var(--accent)_25%,transparent)] transition-opacity [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-70"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--accent)] text-[15px] font-semibold text-[var(--bg)] shadow-[0_8px_30px_color-mix(in_oklab,var(--accent)_25%,transparent)] transition-opacity [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-70"
           >
             {abriendoPago ? (
               <span className="flex items-center gap-2" role="status">
@@ -292,7 +300,10 @@ export default function PaywallLuma() {
           )}
           {/* Antes de saltar a Hotmart: allí se ve primero el total en moneda local (los días gratis quedan más abajo) */}
           <p className="mt-2 text-center text-sm font-semibold leading-snug text-[var(--text-primary)]">
-            Hoy no pagas nada. Primer cobro al día {TRIAL_DIAS}.
+            Hoy no pagas nada. Día {TRIAL_DIAS}: <PrecioAnimado texto={PRECIO_TEXTO[seleccionado]} />
+          </p>
+          <p className="text-center text-[13px] leading-snug text-[var(--text-secondary)]">
+            Cancela antes y no pagas. Sin cobro por mensaje.
           </p>
           <p className="mt-1 text-center text-[13px] font-semibold leading-snug text-[var(--text-secondary)]">
             <ShieldCheck size={16} aria-hidden="true" className="mr-1 inline align-[-3px] text-[var(--accent-lite)]" />
@@ -300,7 +311,7 @@ export default function PaywallLuma() {
               Garantía LUMA de 15 días
             </a>
             {' · '}
-            <span className="whitespace-nowrap">Pago con Hotmart</span>
+            <span className="whitespace-nowrap">Pago seguro</span>
           </p>
         </div>
       </div>

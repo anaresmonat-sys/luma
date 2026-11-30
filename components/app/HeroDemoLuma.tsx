@@ -175,14 +175,21 @@ const FILAS_HERO = [
   { color: 'var(--accent)', titulo: 'Qué responder', texto: '«Me gusta verte, pero necesito saber qué somos.»' },
 ];
 
+/** La muestra «Ejemplo» de descifrar una conversación: la misma en la página de ventas y en los planes. */
+export function EjemploAnalisis() {
+  return (
+    <TarjetaEjemplo
+      mensaje="Él: no quiero nada serio ahora mismo. Pero el finde te veo, ¿no? Y no me gusta que salgas con el grupo ese."
+      filas={FILAS_HERO}
+    />
+  );
+}
+
 export function HeroDemoLuma() {
   return (
     <div className="relative flex flex-col items-center gap-8 bg-[var(--bg)] px-6 py-8 sm:flex-row sm:items-center sm:justify-center sm:gap-10 sm:px-8 sm:py-12">
       <CartaSacerdotisa />
-      <TarjetaEjemplo
-        mensaje="Él: no quiero nada serio ahora mismo. Pero el finde te veo, ¿no? Y no me gusta que salgas con el grupo ese."
-        filas={FILAS_HERO}
-      />
+      <EjemploAnalisis />
     </div>
   );
 }
