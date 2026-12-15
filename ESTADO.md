@@ -5,7 +5,25 @@ lib/alfabeto-ia.ts (segundo intento si aparece otro alfabeto, en las 6 rutas con
 sin «AS · AS» (etiquetaDeCarta). tsc ✓ 107 pruebas ✓ build ✓; sin prueba con IA real.
 🎵 30-nov: ella ya puso el enlace en Instagram (llegan registros f=instagram). TikTok pide 1.000 seguidores: creada
 dirección corta app/tt (tuluma.app/tt → /?f=tiktok), PUBLICADA (f7f26a5, verificada). Ella la pondrá en su biografía de TikTok.
-📊 Última revisión de LUMA: 2026-11-30 (pedida AL EMPEZAR cada conversación). Del 26 al 30: web y planes responden;
+📊 Revisión 2026-12-15: web OK (f7f26a5); 5 visitas (2 desde Facebook), 0 cuentas, 0 ventas, 0 errores. HALLAZGO: 6-dic y 14-dic
+(21:15-21:18) ráfagas de 5-6 «inicio del recorrido» seguidos, ninguno terminado. Con móvil lento (3G, CPU 4x, navegador de
+Facebook) /onboarding sale EN BLANCO ~6-9 s (texto aparece a los 9 s): probable causa de que la gente recargue y se vaya. Es el
+LCP del recorrido ya conocido; arreglo propuesto: que el primer paso se pinte desde el servidor, SIN hacer todavía.
+🛠️ 15-dic (SIN commitear ni publicar, espera «publica»): arreglo del recorrido en blanco. /onboarding ya sale pintado desde el
+servidor (fundido con CSS en PasoEdad y PasoShell, sin motion en el primer pintado). Probado con móvil lento en copia local de
+producción: el texto se ve a 1 s (antes 9 s). Quien ya confirmó su edad ve el paso de edad unos segundos antes de saltar a la
+función (compromiso aceptado). tsc ✓ 109 pruebas ✓ build ✓. Sin revisor-visual (pantalla del dinero: NO LISTA sigue).
+📊 Revisión 2026-12-13 (desde el 11-dic): web y planes OK (f7f26a5); 0 visitas registradas, 0 cuentas, 0 ventas, 0 errores, IA 0.
+📊 Revisión 2026-12-11 (desde el 10-dic): web y planes OK (f7f26a5); 2 visitas directas, 0 cuentas, 0 ventas, 0 errores, IA 0.
+📊 Revisión 2026-12-10 (del 30-nov noche al 10-dic): web, planes y /tt responden (f7f26a5). 13 visitas (12 directo, 1 desde
+Facebook el 5-dic), 0 con etiqueta instagram/tiktok, 0 cuentas, 0 ventas, 0 avisos Hotmart, 0 errores, 0 sugerencias, IA 0,02 US$.
+6-dic 18:09-18:13: 5 inicios del recorrido seguidos SIN completar ninguno (¿alguien atascado o reintentando?): por revisar.
+💡 Idea GUARDADA para más adelante (10-dic, decisión de ella): cobrar por tirada. Números con Hotmart (9,9 % + 1 US$):
+tirada 1,99 → 0,79 neto; 2,99 → 1,69; pack 5 por 6,99 → 5,30; pack 10 por 9,99 → 8,00 (= mensual, pero sin repetir).
+Recomendación: NO sustituir la suscripción; quizá añadir un paquete pequeño como entrada cuando haya tráfico. Choca con
+«Sin cobros por mensaje ni por crédito. Nunca.» de la landing y requiere saldo de tiradas + revisar Hotmart.
+Siguiente en ventas: conseguir las primeras 10 personas una a una (propuesta pendiente de su OK).
+📊 Revisión anterior: 2026-11-30 (pedida AL EMPEZAR cada conversación). Del 26 al 30: web y planes responden;
 0 cuentas nuevas, 0 ventas, 0 errores, 0 sugerencias, 0 cancelaciones pendientes, IA 0,06 US$. 29-nov: un recorrido de
 inicio completo con primera lectura, sin ver planes. 28-nov: ráfagas de visitas (probables pruebas/recargas). Sigue
 sin llegar ninguna visita con ?f=. Aviso Hotmart del 29 «refunded->active» ignorado correctamente.

@@ -52,12 +52,10 @@ export function PasoEdad({
     []
   );
 
-  // Entrada escalonada: medallón → titular → párrafo → zona de la casilla.
-  const entrada = (i: number) => ({
-    initial: reduce ? { opacity: 0 } : { opacity: 0, y: 8 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: reduce ? 0.2 : 0.35, delay: reduce ? 0 : i * 0.07 },
-  });
+  // Entrada escalonada: medallón → titular → párrafo → zona de la casilla. Con CSS puro (luma-fade-in), no con motion:
+  // el texto sale ya pintado en el HTML del servidor y no espera a que el teléfono cargue el JavaScript (probado en un
+  // móvil lento: antes la pantalla quedaba en blanco 6-9 s).
+  const retardo = (i: number) => ({ animationDelay: `${i * 70}ms` });
 
   const faltaCasilla = intentos > 0 && !marcado;
 
@@ -84,17 +82,17 @@ export function PasoEdad({
           className="pointer-events-none absolute inset-x-[-20px] -top-8 -z-10 h-72"
           style={{ background: 'radial-gradient(240px 190px at 50% 30%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 72%)' }}
         />
-        <motion.span
-          {...entrada(0)}
+        <span
+          style={retardo(0)}
           aria-hidden="true"
-          className="flex size-20 items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--accent)_45%,transparent)] bg-[color-mix(in_oklab,var(--accent)_10%,transparent)] shadow-[0_0_32px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)]"
+          className="luma-fade-in flex size-20 items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--accent)_45%,transparent)] bg-[color-mix(in_oklab,var(--accent)_10%,transparent)] shadow-[0_0_32px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/luma-icon.png" alt="" className="h-12 w-auto brightness-125" />
-        </motion.span>
-        <motion.h1
-          {...entrada(1)}
-          className="mt-5 text-balance text-[28px] font-bold leading-[1.1] text-[var(--text-primary)] [font-family:var(--font-display)]"
+        </span>
+        <h1
+          style={retardo(1)}
+          className="luma-fade-in mt-5 text-balance text-[28px] font-bold leading-[1.1] text-[var(--text-primary)] [font-family:var(--font-display)]"
         >
           {conSesion ? (
             <>
@@ -105,11 +103,11 @@ export function PasoEdad({
               Una cosa antes de tu <span className="text-[var(--accent)]">primera lectura</span>
             </>
           )}
-        </motion.h1>
+        </h1>
         {/* Dos bloques como máximo antes de la casilla (revisor, ronda 18): subtítulo + privacidad en uno, oferta en otro. */}
         {/* Solo DOS bloques de texto antes de la casilla (revisor, rondas 18-19 y 2026-11-06): este (confianza, en un
             solo párrafo) y el de la oferta. «Aquí nadie te juzga» y la nota de privacidad van juntos. */}
-        <motion.p {...entrada(2)} className="mt-3 max-w-[340px] text-balance text-[16px] leading-snug text-[var(--text-secondary)]">
+        <p style={retardo(2)} className="luma-fade-in mt-3 max-w-[340px] text-balance text-[16px] leading-snug text-[var(--text-secondary)]">
           <span className="font-semibold text-[var(--text-primary)]">
             {nota ? 'Aquí nadie te juzga.' : 'Aquí nadie te juzga: es un espacio privado.'}
           </span>
@@ -120,18 +118,18 @@ export function PasoEdad({
               {nota}
             </>
           )}
-        </motion.p>
-        <motion.p {...entrada(2)} className="mt-3 max-w-[340px] text-[14px] leading-relaxed text-[var(--text-secondary)]">
+        </p>
+        <p style={retardo(2)} className="luma-fade-in mt-3 max-w-[340px] text-[14px] leading-relaxed text-[var(--text-secondary)]">
           {conSesion
             ? 'Cuenta lo que te pasa sin miedo. Solo te pedimos esto una vez.'
             : nota
               ? 'Tu primera lectura es gratis, sin tarjeta.'
               : 'Cuenta lo que te pasa sin miedo. Tu primera lectura es gratis, sin tarjeta.'}
-        </motion.p>
+        </p>
       </motion.div>
 
       {/* Zona del pulgar: casilla + aviso + botón + legal, juntos y al fondo */}
-      <motion.div {...entrada(3)} className="relative mt-auto">
+      <div style={retardo(3)} className="luma-fade-in relative mt-auto">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-[-20px] -top-24 -z-10 h-72"
@@ -253,7 +251,7 @@ export function PasoEdad({
           </Link>
           .
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 }

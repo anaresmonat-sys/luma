@@ -33,9 +33,11 @@ function signosElegidos(ayuda: OpcionAyuda): string {
 
 export default function OnboardingLuma() {
   // La edad se lee en efecto, no en el estado inicial: localStorage es client-only
-  // y leerlo de forma síncrona en el primer render rompe la hidratación.
+  // y leerlo de forma síncrona en el primer render rompe la hidratación. El primer render (el del servidor, sin la nota propia de cada función) ya es el paso de la
+  // edad: la mayoría llega por primera vez y así ve el texto sin esperar al JavaScript (antes: pantalla en blanco 6-9 s en un móvil
+  // lento, y la gente recargaba). Quien ya confirmó su edad salta a la función en cuanto carga.
   const [ayuda, setAyuda] = useState<OpcionAyuda | null>(null);
-  const [pidiendoEdad, setPidiendoEdad] = useState(false);
+  const [pidiendoEdad, setPidiendoEdad] = useState(true);
   const [enviando, setEnviando] = useState(false);
 
   useEffect(() => {
@@ -43,12 +45,14 @@ export default function OnboardingLuma() {
     const pedida = new URLSearchParams(window.location.search).get('ayuda');
     const elegida = esOpcionAyuda(pedida) ? pedida : AYUDA_POR_DEFECTO;
     setAyuda(elegida);
-    if (edadConfirmada()) entrarALaFuncion(elegida);
-    else setPidiendoEdad(true);
+    if (edadConfirmada()) {
+      setPidiendoEdad(false);
+      entrarALaFuncion(elegida);
+    }
   }, []);
 
-  if (!pidiendoEdad || !ayuda) {
-    // Ya confirmó la edad (redirigiendo) o aún leyendo: pantalla neutra, sin parpadeo.
+  if (!pidiendoEdad) {
+    // Ya confirmó la edad: se está redirigiendo, pantalla neutra.
     return <div className="min-h-dvh bg-[var(--bg)]" aria-hidden="true" />;
   }
 
@@ -63,7 +67,7 @@ export default function OnboardingLuma() {
         }
         onContinuar={() => {
           confirmarEdad();
-          entrarALaFuncion(ayuda);
+          entrarALaFuncion(ayuda ?? AYUDA_POR_DEFECTO);
         }}
       />
     </PasoShell>

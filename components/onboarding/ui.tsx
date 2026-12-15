@@ -164,20 +164,16 @@ export function PasoShell({
   direccion: 1 | -1;
   children: ReactNode;
 }) {
-  const reduce = useReducedMotion();
+  // Fundido con CSS puro: sin motion, para que el contenido salga ya pintado en el HTML del servidor (ver PasoEdad).
   return (
     <div className="flex min-h-dvh flex-col [font-family:var(--font-body)]">
       <OnboardingHeader progreso={progreso} onBack={onBack} atrasDeshabilitado={atrasDeshabilitado} />
-      <motion.div
+      <div
         key={direccion + '-frame'}
-        initial={reduce ? { opacity: 0 } : { opacity: 0, x: direccion === 1 ? 40 : -40 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={reduce ? { opacity: 0 } : { opacity: 0, x: direccion === 1 ? -24 : 24 }}
-        transition={{ duration: reduce ? 0.2 : 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-5 pb-8 pt-6"
+        className="luma-fade-in mx-auto flex w-full max-w-[480px] flex-1 flex-col px-5 pb-8 pt-6"
       >
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }
