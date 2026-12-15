@@ -9,7 +9,7 @@ dirección corta app/tt (tuluma.app/tt → /?f=tiktok), PUBLICADA (f7f26a5, veri
 (21:15-21:18) ráfagas de 5-6 «inicio del recorrido» seguidos, ninguno terminado. Con móvil lento (3G, CPU 4x, navegador de
 Facebook) /onboarding sale EN BLANCO ~6-9 s (texto aparece a los 9 s): probable causa de que la gente recargue y se vaya. Es el
 LCP del recorrido ya conocido; arreglo propuesto: que el primer paso se pinte desde el servidor, SIN hacer todavía.
-🛠️ 15-dic (SIN commitear ni publicar, espera «publica»): arreglo del recorrido en blanco. /onboarding ya sale pintado desde el
+🛠️ 15-dic PUBLICADO (30ac6f2; en producción con móvil lento el texto se ve a los 2 s, antes 9 s): arreglo del recorrido en blanco. /onboarding ya sale pintado desde el
 servidor (fundido con CSS en PasoEdad y PasoShell, sin motion en el primer pintado). Probado con móvil lento en copia local de
 producción: el texto se ve a 1 s (antes 9 s). Quien ya confirmó su edad ve el paso de edad unos segundos antes de saltar a la
 función (compromiso aceptado). tsc ✓ 109 pruebas ✓ build ✓. Sin revisor-visual (pantalla del dinero: NO LISTA sigue).
