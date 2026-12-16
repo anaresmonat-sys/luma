@@ -14,7 +14,7 @@ servidor (fundido con CSS en PasoEdad y PasoShell, sin motion en el primer pinta
 producción: el texto se ve a 1 s (antes 9 s). Quien ya confirmó su edad ve el paso de edad unos segundos antes de saltar a la
 función (compromiso aceptado). tsc ✓ 109 pruebas ✓ build ✓. Sin revisor-visual (pantalla del dinero: NO LISTA sigue).
 🔗 16-dic: ella quiere un enlace más corto para conocidas. Creado app/hola (tuluma.app/hola → /?f=amigas), probado en local,
-SIN publicar (espera «publica»).
+PUBLICADO (8b0ebb7, verificado). Va a enviar el mensaje a personas conocidas.
 📊 Revisión 2026-12-16 (desde el 15-dic 09:15): web OK (30ac6f2); 2 visitas, 0 por ?f=amigas, 0 cuentas/ventas/errores, IA 0.
 CORRECCIÓN: 15-dic 17:00 hubo 7 inicios del recorrido en 34 s, varios en el MISMO segundo → parece tráfico automático o
 pruebas, no una persona atascada. Las ráfagas del 6 y 14-dic quizá tampoco eran personas (el arreglo de carga sigue siendo
