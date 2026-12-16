@@ -13,6 +13,12 @@ LCP del recorrido ya conocido; arreglo propuesto: que el primer paso se pinte de
 servidor (fundido con CSS en PasoEdad y PasoShell, sin motion en el primer pintado). Probado con móvil lento en copia local de
 producción: el texto se ve a 1 s (antes 9 s). Quien ya confirmó su edad ve el paso de edad unos segundos antes de saltar a la
 función (compromiso aceptado). tsc ✓ 109 pruebas ✓ build ✓. Sin revisor-visual (pantalla del dinero: NO LISTA sigue).
+🔗 16-dic: ella quiere un enlace más corto para conocidas. Creado app/hola (tuluma.app/hola → /?f=amigas), probado en local,
+SIN publicar (espera «publica»).
+📊 Revisión 2026-12-16 (desde el 15-dic 09:15): web OK (30ac6f2); 2 visitas, 0 por ?f=amigas, 0 cuentas/ventas/errores, IA 0.
+CORRECCIÓN: 15-dic 17:00 hubo 7 inicios del recorrido en 34 s, varios en el MISMO segundo → parece tráfico automático o
+pruebas, no una persona atascada. Las ráfagas del 6 y 14-dic quizá tampoco eran personas (el arreglo de carga sigue siendo
+válido: la pantalla en blanco se midió). No contar esas ráfagas como interés.
 📊 Revisión 2026-12-13 (desde el 11-dic): web y planes OK (f7f26a5); 0 visitas registradas, 0 cuentas, 0 ventas, 0 errores, IA 0.
 📊 Revisión 2026-12-11 (desde el 10-dic): web y planes OK (f7f26a5); 2 visitas directas, 0 cuentas, 0 ventas, 0 errores, IA 0.
 📊 Revisión 2026-12-10 (del 30-nov noche al 10-dic): web, planes y /tt responden (f7f26a5). 13 visitas (12 directo, 1 desde
