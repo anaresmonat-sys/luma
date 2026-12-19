@@ -42,6 +42,13 @@ muestra la frase de palabras bajo la carta. Arreglado error de animación de la 
 🔁 19-dic (4º pedido: «en la app no dice que le preguntes a la carta… sigue el mismo proceso»): quitada la pantalla de pregunta y
 «Cómo funciona»; la carta elegida se lee DIRECTO como «Carta del día»; botón «Ver mi lectura». Probado, SIN commitear ni publicar.
 PUBLICADA (9098e5e, verificada); ella eligió «publica» (Carta del día). Alternativa no elegida: ritual de la app (pregunta opcional + 3 cartas de 6), que es el proceso de la landing.
+🔎 19-dic AUDITORÍA DE TAROT (sin cambiar código): barajado SESGADO (sort+Math.random: El Loco y 4 de Copas x2,8; algunos x0,5);
+invertidas 50 %; el prompt obliga a «bloqueo/sombra» en invertidas aunque sus palabras sean buenas; varias invertidas no siguen a
+Waite (Sol, Rueda, Emperador, 4 de Bastos, 6 de Espadas); deslices de género en lecturas; /carta usa enfoque «día» aunque pregunta
+por «esa persona». 8 tiradas reales en docs/revisiones/auditoria-tarot-tiradas.md. Propuesta (5 cambios) PRESENTADA.
+Eligió 2: APLICADOS en local los 5 + género + titular de /carta («Tu carta del día: elige una carta»). 8 tiradas nuevas en
+docs/revisiones/auditoria-tarot-tiradas-nuevas.md (sin advertencias en las favorables; queda «sola» en el caso 8, regla reforzada
+sin volver a probar). tsc ✓ 113 pruebas ✓ build ✓. SIN commitear ni publicar, espera «publica».
 📷 18-dic: ella QUITÓ la etiqueta ?f=instagram de su enlace de Instagram («larga y poco fiable»); ahora es tuluma.app plano.
 Se probó una dirección corta /ig y ella dijo NO (2): borrada, no existe. Instagram queda como tuluma.app plano (visitas de Instagram = «directo»).
 Análisis 18-dic: landing 88 vistas (muchas pruebas) → 2 inicios reales, ambos terminaron; los 25 inicios directos con 0 terminados desde el 30-nov parecen automáticos. TikTok: sin enlace hasta 1.000 seguidores (usar /tt).

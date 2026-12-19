@@ -59,7 +59,7 @@ export default function PaginaCarta() {
           <div className="relative mx-auto w-full max-w-[640px] px-5 pb-12 pt-6 text-center md:pt-12">
             <div className="luma-fade-in">
               <h1 className="text-balance text-[36px] font-bold leading-[1.1] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[48px]">
-                <MarkedCopy text="¿Sigues pensando en esa persona? [acento]Elige una carta[/acento]" />
+                <MarkedCopy text="Tu carta del día: [acento]elige una carta[/acento]" />
               </h1>
               <p className="mx-auto mt-3 max-w-[420px] text-balance text-[16px] leading-snug text-[var(--text-secondary)]">
                 Sin juicio. Mira qué te quiere decir hoy: tu primera lectura es <span className="font-semibold text-[var(--text-primary)]">gratis</span>.

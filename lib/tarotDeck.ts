@@ -106,12 +106,19 @@ export interface CartaExtraida {
   invertida: boolean;
 }
 
-/** Roba `count` cartas al azar, sin repetir, cada una con su propia
- * probabilidad de salir invertida (mitad y mitad, como en una tirada real). */
+/** Una carta de cada 5 sale invertida (decisión de la dueña, 19-dic-2026; antes la mitad). */
+const UNA_INVERTIDA_DE_CADA = 5;
+
+/** Roba `count` cartas al azar, sin repetir. Barajado Fisher-Yates: todas las cartas tienen la misma probabilidad (con
+ * `sort(() => Math.random() - 0.5)` algunas salían casi 3 veces más que otras). */
 export function drawCards(count: number): CartaExtraida[] {
   const n = Math.max(1, Math.min(count, MAZO_TAROT.length));
-  const barajado = [...MAZO_TAROT].sort(() => Math.random() - 0.5);
-  return barajado.slice(0, n).map((carta) => ({ carta, invertida: Math.random() < 0.5 }));
+  const barajado = [...MAZO_TAROT];
+  for (let i = barajado.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [barajado[i], barajado[j]] = [barajado[j], barajado[i]];
+  }
+  return barajado.slice(0, n).map((carta) => ({ carta, invertida: Math.random() < 1 / UNA_INVERTIDA_DE_CADA }));
 }
 
 /** Carta del día: DETERMINÍSTICA por fecha — la misma carta para todas las
@@ -123,7 +130,7 @@ export function cartaDelDia(fecha: Date = new Date()): CartaExtraida {
   let hash = 0;
   for (let i = 0; i < clave.length; i++) hash = (hash * 31 + clave.charCodeAt(i)) >>> 0;
   const indice = hash % MAZO_TAROT.length;
-  const invertida = Math.floor(hash / MAZO_TAROT.length) % 2 === 1;
+  const invertida = Math.floor(hash / MAZO_TAROT.length) % UNA_INVERTIDA_DE_CADA === 1;
   return { carta: MAZO_TAROT[indice], invertida };
 }
 
@@ -151,7 +158,7 @@ export const POSICIONES_TIRADA: Record<string, [string, string, string]> = {
   amor: ['Lo que sientes tú', 'Lo que siente la otra persona', 'Hacia dónde va esto'],
   ruptura: ['Qué se cerró', 'Qué te cuesta soltar', 'Qué viene después'],
   decision: ['Un camino', 'El otro camino', 'Lo que de verdad necesitas ver'],
-  autoconocimiento: ['Lo que muestras', 'Lo que ocultas', 'Lo que estás llamada a integrar'],
+  autoconocimiento: ['Lo que muestras', 'Lo que ocultas', 'Lo que te toca integrar'],
   relaciones: ['Lo que sientes tú', 'Lo que influye en el vínculo', 'Lo que podría ayudar'],
   salud: ['Cómo estás ahora', 'Lo que influye', 'Lo que te ayuda'],
   prosperidad: ['Tu situación ahora', 'Lo que lo frena', 'Cómo avanzar'],

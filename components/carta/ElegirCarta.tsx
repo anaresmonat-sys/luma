@@ -178,7 +178,7 @@ export function ElegirCarta() {
             </motion.div>
           ) : (
             <motion.div key="pista" exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="text-center">
-              <p className="text-[15px] text-[var(--text-secondary)]">Piensa en esa persona y toca la carta que te llame.</p>
+              <p className="text-[15px] text-[var(--text-secondary)]">Haz una respiración profunda y toca la carta que te llame.</p>
               {/* La dueña lo pidió (19-dic): el botón de la tirada se ve sin tener que tocar una carta. */}
               <div className="mt-4">
                 <CtaButton href="/onboarding?ayuda=tarot">Hacer mi tirada de tarot gratis</CtaButton>
