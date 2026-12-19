@@ -22,18 +22,23 @@ function textoDe(mensaje: Anthropic.Message): string {
 export async function crearMensajeLimpio(
   client: Anthropic,
   params: Anthropic.MessageCreateParamsNonStreaming,
+  /** Otra comprobación de la ruta (p. ej. palabras con género): si falla, el segundo intento lleva `correccion`. */
+  extra?: { falla: (texto: string) => boolean; correccion: string },
 ): Promise<Anthropic.Message> {
   const primero = await client.messages.create(params);
   const enviado = JSON.stringify(params.messages);
-  if (!tieneAlfabetoAjeno(textoDe(primero), enviado)) return primero;
+  const esMalo = (texto: string) => tieneAlfabetoAjeno(texto, enviado) || (extra?.falla(texto) ?? false);
+  if (!esMalo(textoDe(primero))) return primero;
 
   let segundo: Anthropic.Message;
   try {
-    segundo = await client.messages.create(params);
+    segundo = await client.messages.create(
+      extra && extra.falla(textoDe(primero)) ? { ...params, system: `${typeof params.system === 'string' ? params.system : ''}${extra.correccion}` } : params,
+    );
   } catch {
     return primero;
   }
-  const elegido = tieneAlfabetoAjeno(textoDe(segundo), enviado) || !textoDe(segundo).trim() ? primero : segundo;
+  const elegido = esMalo(textoDe(segundo)) || !textoDe(segundo).trim() ? primero : segundo;
   return {
     ...elegido,
     usage: {

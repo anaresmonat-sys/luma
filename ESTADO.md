@@ -49,6 +49,9 @@ por «esa persona». 8 tiradas reales en docs/revisiones/auditoria-tarot-tiradas
 Eligió 2: APLICADOS en local los 5 + género + titular de /carta («Tu carta del día: elige una carta»). 8 tiradas nuevas en
 docs/revisiones/auditoria-tarot-tiradas-nuevas.md (sin advertencias en las favorables; queda «sola» en el caso 8, regla reforzada
 sin volver a probar). tsc ✓ 113 pruebas ✓ build ✓. PUBLICADO 19-dic (8e1d640, verificado en producción). Falta: que ella haga una tirada real y diga cómo suena.
+✂️ 19-dic (probó La Torre: «dispuesta» y 3 párrafos) → eligió 1: en local, extensión 2-3 frases/60 palabras para 1 carta,
+regla de género ampliada y segunda comprobación (lib/genero-ia.ts, un reintento; no si eligió Ella/Él). 8 lecturas en
+docs/revisiones/auditoria-tarot-una-carta.md: 1 párrafo, 53-65 palabras, sin género detectado, crisis intacta. SIN publicar, espera «publica».
 📷 18-dic: ella QUITÓ la etiqueta ?f=instagram de su enlace de Instagram («larga y poco fiable»); ahora es tuluma.app plano.
 Se probó una dirección corta /ig y ella dijo NO (2): borrada, no existe. Instagram queda como tuluma.app plano (visitas de Instagram = «directo»).
 Análisis 18-dic: landing 88 vistas (muchas pruebas) → 2 inicios reales, ambos terminaron; los 25 inicios directos con 0 terminados desde el 30-nov parecen automáticos. TikTok: sin enlace hasta 1.000 seguidores (usar /tt).
