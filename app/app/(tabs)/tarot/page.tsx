@@ -730,7 +730,7 @@ export default function TarotPage() {
                     ? tirada.cartas[0].nombre
                     : `${tirada.cartas[0].nombre} (invertida)`
                 }
-                cita={tirada.cartas[0].cita}
+                cita="" // sin frase suelta bajo la carta: solo habla la lectura de LUMA (pedido de la dueña, 19-dic)
                 imagen={tirada.cartas[0].imagen}
                 invertida={tirada.cartas[0].invertida}
               />

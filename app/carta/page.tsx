@@ -72,28 +72,6 @@ export default function PaginaCarta() {
           </div>
         </section>
 
-        <section className="pb-12" aria-labelledby="ejemplo">
-          <div className="mx-auto w-full max-w-md px-5">
-            <p id="ejemplo" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-              Ejemplo de lectura
-            </p>
-            <Hairline surface="surface">
-              <div className="p-4">
-                <p className="rounded-[var(--radius-button)] bg-[var(--surface-2)] px-3 py-2 text-[14px] leading-snug text-[var(--text-primary)]">
-                  «¿Por qué tarda tanto en contestarme?»
-                </p>
-                <div className="mt-4 flex gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/tarot/18-la-luna.webp" alt="Carta La Luna" width={64} height={96} loading="lazy" className="h-24 w-16 shrink-0 rounded-lg object-cover object-top" />
-                  <p className="text-[14px] leading-relaxed text-[var(--text-secondary)]">
-                    <span className="font-semibold text-[var(--text-primary)]">La Luna</span> habla de lo que no se dice. Puede que estés llenando su silencio con tus peores ideas. Antes de escribirle, separa lo que sabes de lo que imaginas.
-                  </p>
-                </div>
-              </div>
-            </Hairline>
-          </div>
-        </section>
-
         <section className="bg-[var(--surface)] py-12 shadow-[var(--rim-section)]" aria-labelledby="como-funciona">
           <div className="mx-auto w-full max-w-[640px] px-5">
             <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">Cómo funciona</p>

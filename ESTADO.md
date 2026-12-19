@@ -29,6 +29,16 @@ la carta elegida ahora SÍ es la que se lee (?carta=&inv= por onboarding → tar
 la carta; la revelación ya no corta; título sobre «esa persona»; ejemplo de lectura rotulado; segundo botón a descifrar;
 «casi meta» corregido. tsc ✓ 109 pruebas ✓ build ✓, camino completo probado. SIN volver a puntuar, SIN commitear ni publicar.
 🔮 19-dic: a pedido de ella, botón visible «Hacer mi tirada de tarot gratis» en /carta. PUBLICADA 19-dic (2ddd1ac, verificada en producción). Falta: que ella la use en sus publicaciones de tarot; revisor sigue NO LISTA.
+🕊️ 19-dic 10:36 (SIN commitear ni publicar, espera «publica»): ella vio «manipulación por la lógica / crueldad fría» en /carta.
+Suavizadas 16 palabras clave del mazo (lib/tarotDeck.ts, valen para toda la app) + prueba tests/tarot-palabras-suaves.test.ts;
+en /carta «Es una pista para mirarte, no un juicio sobre nadie». tsc ✓ 110 pruebas ✓ build ✓.
+🕊️ 19-dic (2º pedido: «corrígelo para todas las tiradas»): REESCRITAS las palabras de las 78 cartas (derecho e invertido) con voz
+de LUMA: espejo, sin acusar, sin amenaza, sin género (lib/tarotDeck.ts). La IA ya recibe estas palabras y tiene sus reglas de
+conciencia. SIN commitear ni publicar, espera «publica».
+🔁 19-dic (3er pedido: «esta todo mal… como lo haria la app, sin inventar ni ejemplos»): DESHECHA la reescritura de las 78 cartas
+(copia en %TEMP%\tarotDeck-reescrito.ts.bak) y la suavización; el mazo queda como el original. /carta ya NO muestra significados,
+explicaciones ni ejemplo: carta → nombre → «Que LUMA me la lea» (la lectura la escribe la app). En la app, la tirada de 1 carta ya no
+muestra la frase de palabras bajo la carta. Arreglado error de animación de la casilla de edad. SIN publicar, espera «publica».
 📷 18-dic: ella QUITÓ la etiqueta ?f=instagram de su enlace de Instagram («larga y poco fiable»); ahora es tuluma.app plano.
 Se probó una dirección corta /ig y ella dijo NO (2): borrada, no existe. Instagram queda como tuluma.app plano (visitas de Instagram = «directo»).
 Análisis 18-dic: landing 88 vistas (muchas pruebas) → 2 inicios reales, ambos terminaron; los 25 inicios directos con 0 terminados desde el 30-nov parecen automáticos. TikTok: sin enlace hasta 1.000 seguidores (usar /tt).

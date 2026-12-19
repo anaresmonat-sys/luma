@@ -163,7 +163,7 @@ export function PasoEdad({
             aria-hidden="true"
             className="flex size-7 shrink-0 items-center justify-center rounded-[8px] border-2"
             animate={{ scale: marcado && !reduce ? [1, 1.12, 1] : 1 }}
-            transition={{ type: 'spring', bounce: 0.12, duration: 0.35 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             style={{
               borderColor: marcado ? 'var(--accent)' : 'color-mix(in oklab, var(--text-tertiary) 55%, transparent)',
               background: marcado ? 'var(--accent)' : 'transparent',

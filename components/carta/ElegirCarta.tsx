@@ -6,7 +6,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { RotateCcw } from 'lucide-react';
 import { drawCards, type CartaExtraida } from '@/lib/tarotDeck';
 import { registrarEvento } from '@/lib/registrar-evento';
 import { CtaButton } from '@/components/landing/ui';
@@ -69,15 +68,8 @@ export function ElegirCarta() {
     }
   }
 
-  function barajar() {
-    setElegida(null);
-    setExtraida(null);
-    repartir();
-  }
-
   const carta = extraida?.carta;
   const invertida = extraida?.invertida ?? false;
-  const claves = carta ? (invertida ? carta.invertido : carta.derecho).slice(0, 3) : [];
   const destino = carta ? `/onboarding?ayuda=tarot&carta=${carta.id}${invertida ? '&inv=1' : ''}` : '/onboarding?ayuda=tarot';
 
   // Con la carta volteada, las cartas suben arriba de la pantalla para que carta, significado y botón se vean juntos.
@@ -179,34 +171,10 @@ export function ElegirCarta() {
                 {carta.nombre}
                 {invertida ? ' invertida' : ''}
               </h2>
-              {invertida && (
-                <p className="mt-1 text-[14px] leading-snug text-[var(--accent-lite)]">Invertida: su energía está frenada o vuelta hacia dentro.</p>
-              )}
-              <ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label="Habla de">
-                {claves.map((c) => (
-                  <li
-                    key={c}
-                    className="rounded-full border border-[color-mix(in_oklab,var(--accent)_30%,transparent)] bg-[var(--chip-bg)] px-3 py-1 text-[14px] font-medium text-[var(--text-primary)]"
-                  >
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              <p className="mx-auto mt-3 max-w-xs text-[15px] leading-snug text-[var(--text-secondary)]">
-                ¿Dónde aparece esto en tu historia? <span className="font-semibold text-[var(--text-primary)]">LUMA lee esta misma carta</span> con lo que le cuentes.
-              </p>
               <div className="mt-4" onClick={() => registrarEvento('carta_cta')}>
-                <CtaButton href={destino}>Leer esta carta para mi caso</CtaButton>
+                <CtaButton href={destino}>Que LUMA me la lea</CtaButton>
               </div>
               <p className="mt-2 text-[14px] leading-snug text-[var(--text-secondary)]">Tu primera lectura es gratis, sin tarjeta ni registro.</p>
-              <button
-                type="button"
-                onClick={barajar}
-                className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] px-3 text-[14px] font-medium text-[var(--text-secondary)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                <RotateCcw size={16} aria-hidden="true" />
-                Barajar y elegir otra
-              </button>
             </motion.div>
           ) : (
             <motion.div key="pista" exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="text-center">

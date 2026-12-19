@@ -118,7 +118,7 @@ export function CartaSacerdotisa({
           {etiquetaDeCarta(numero, nombre)}
           {invertida ? ' (invertida)' : ''}
         </p>
-        <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)] [@media(max-height:620px)]:hidden">{cita}</p>
+        {cita && <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)] [@media(max-height:620px)]:hidden">{cita}</p>}
       </div>
     )}
     </div>
