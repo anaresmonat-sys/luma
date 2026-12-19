@@ -28,7 +28,7 @@ CURSO (docs/revisiones/carta-veredicto.md). Sigue SIN commitear ni publicar. Rev
 la carta elegida ahora SÍ es la que se lee (?carta=&inv= por onboarding → tarot, con pantalla de pregunta); nombre en español sobre
 la carta; la revelación ya no corta; título sobre «esa persona»; ejemplo de lectura rotulado; segundo botón a descifrar;
 «casi meta» corregido. tsc ✓ 109 pruebas ✓ build ✓, camino completo probado. SIN volver a puntuar, SIN commitear ni publicar.
-🔮 19-dic: a pedido de ella, botón visible «Hacer mi tirada de tarot gratis» en /carta. Vista en el panel; SIN publicar, espera «publica».
+🔮 19-dic: a pedido de ella, botón visible «Hacer mi tirada de tarot gratis» en /carta. PUBLICADA 19-dic (2ddd1ac, verificada en producción). Falta: que ella la use en sus publicaciones de tarot; revisor sigue NO LISTA.
 📷 18-dic: ella QUITÓ la etiqueta ?f=instagram de su enlace de Instagram («larga y poco fiable»); ahora es tuluma.app plano.
 Se probó una dirección corta /ig y ella dijo NO (2): borrada, no existe. Instagram queda como tuluma.app plano (visitas de Instagram = «directo»).
 Análisis 18-dic: landing 88 vistas (muchas pruebas) → 2 inicios reales, ambos terminaron; los 25 inicios directos con 0 terminados desde el 30-nov parecen automáticos. TikTok: sin enlace hasta 1.000 seguidores (usar /tt).
