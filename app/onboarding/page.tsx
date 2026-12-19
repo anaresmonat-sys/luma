@@ -17,7 +17,16 @@ import { registrarEvento, registrarEventoUnaVez } from '@/lib/registrar-evento';
 function entrarALaFuncion(ayuda: OpcionAyuda) {
   guardarRespuestas({ ayuda, ayudaLabel: OPCIONES_AYUDA[ayuda].label });
   registrarEvento('onboarding_completado');
-  window.location.href = OPCIONES_AYUDA[ayuda].ruta + signosElegidos(ayuda);
+  window.location.href = cartaElegida(ayuda) ?? OPCIONES_AYUDA[ayuda].ruta + signosElegidos(ayuda);
+}
+
+// tuluma.app/carta manda la carta que la persona eligió (?carta=<id>&inv=1): se lee esa misma, sin el ritual de sorteo.
+function cartaElegida(ayuda: OpcionAyuda): string | null {
+  if (ayuda !== 'tarot') return null;
+  const q = new URLSearchParams(window.location.search);
+  const carta = q.get('carta') ?? '';
+  if (!/^[a-z0-9-]{3,40}$/.test(carta)) return null;
+  return `/app/tarot?carta=${carta}${q.get('inv') === '1' ? '&inv=1' : ''}`;
 }
 
 // La calculadora de signos de la página de ventas manda los dos signos que la persona eligió

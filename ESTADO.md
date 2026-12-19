@@ -15,6 +15,28 @@ producción: el texto se ve a 1 s (antes 9 s). Quien ya confirmó su edad ve el 
 función (compromiso aceptado). tsc ✓ 109 pruebas ✓ build ✓. Sin revisor-visual (pantalla del dinero: NO LISTA sigue).
 🔗 16-dic: ella quiere un enlace más corto para conocidas. Creado app/hola (tuluma.app/hola → /?f=amigas), probado en local,
 PUBLICADO (8b0ebb7, verificado). Va a enviar el mensaje a personas conocidas.
+🔮 19-dic CHECKPOINT (SIN commitear ni publicar): página nueva /carta «Elige una carta» (app/carta/page.tsx, components/carta/*:
+ElegirCarta, MarcarEntrada, PasosCarta; eventos nuevos carta_elegida y carta_cta en lib/log-servidor.ts y lib/registrar-evento.ts;
+estrellitas CSS en globals.css). Probada en local (375/360/1280 sin desborde, carta se voltea, botón → /onboarding?ayuda=tarot,
+origen anotado «carta»). PENDIENTE para mañana: 1) correr `npx tsc --noEmit`, vitest y build (el último intento se cortó);
+2) pasar el revisor-visual (primera pantalla de este tipo) y corregir; 3) mostrarle capturas y esperar su «publica».
+Ella pidió NO recibir tantas peticiones de permiso: usar Write/Edit para archivos y evitar heredocs en Bash.
+🔮 19-dic (mañana) /carta: tsc ✓ 109 pruebas ✓ build ✓; 375/360/1280 sin desborde y botón visible tras elegir. Revisor-visual EN
+CURSO (docs/revisiones/carta-veredicto.md). Sigue SIN commitear ni publicar. Revisión de cifras 19-dic: web OK (8b0ebb7), 1 visita,
+0 cuentas/ventas/errores.
+🔮 19-dic (revisor /carta: NO LISTA 26/40 · 14/20 · copy 8/20 → docs/revisiones/carta-veredicto.md). CORREGIDO en local lo más grave:
+la carta elegida ahora SÍ es la que se lee (?carta=&inv= por onboarding → tarot, con pantalla de pregunta); nombre en español sobre
+la carta; la revelación ya no corta; título sobre «esa persona»; ejemplo de lectura rotulado; segundo botón a descifrar;
+«casi meta» corregido. tsc ✓ 109 pruebas ✓ build ✓, camino completo probado. SIN volver a puntuar, SIN commitear ni publicar.
+🔮 19-dic: a pedido de ella, botón visible «Hacer mi tirada de tarot gratis» en /carta. Vista en el panel; SIN publicar, espera «publica».
+📷 18-dic: ella QUITÓ la etiqueta ?f=instagram de su enlace de Instagram («larga y poco fiable»); ahora es tuluma.app plano.
+Se probó una dirección corta /ig y ella dijo NO (2): borrada, no existe. Instagram queda como tuluma.app plano (visitas de Instagram = «directo»).
+Análisis 18-dic: landing 88 vistas (muchas pruebas) → 2 inicios reales, ambos terminaron; los 25 inicios directos con 0 terminados desde el 30-nov parecen automáticos. TikTok: sin enlace hasta 1.000 seguidores (usar /tt).
+📊 Revisión 2026-12-18 (desde el 17-dic): web OK (8b0ebb7); 5 inicios del recorrido repartidos en el día (10:09, 14:40, 21:45,
+21:50, 01:11) SIN visita previa a la página de ventas y SIN terminar ninguno (0 onboarding_completado) → alguien entra directo a
+/onboarding (¿enlace de redes?) y no confirma la edad; ¿bots o personas? Sin cuentas/ventas/errores, IA 0.
+📊 Revisión 2026-12-17 (desde el 16-dic 11:00): web, planes y /hola OK (8b0ebb7); 2 visitas directas (16-dic 21:05), 0 por «amigas»,
+0 cuentas/ventas/errores, IA 0.
 📊 Revisión 2026-12-16 (desde el 15-dic 09:15): web OK (30ac6f2); 2 visitas, 0 por ?f=amigas, 0 cuentas/ventas/errores, IA 0.
 CORRECCIÓN: 15-dic 17:00 hubo 7 inicios del recorrido en 34 s, varios en el MISMO segundo → parece tráfico automático o
 pruebas, no una persona atascada. Las ráfagas del 6 y 14-dic quizá tampoco eran personas (el arreglo de carga sigue siendo

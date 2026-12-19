@@ -21,6 +21,8 @@ export const TIPOS_DE_EVENTO = [
   'sinergia_calculada', // uso de la mini-calculadora de la página de ventas
   'mapa_visto', // entrada al Mapa de poder (campaña de redes)
   'mapa_calculado', // la persona completó su Mapa de poder
+  'carta_elegida', // eligió una carta en tuluma.app/carta
+  'carta_cta', // tocó «Leer mi carta para mi caso» en tuluma.app/carta
 ] as const;
 export type TipoDeEvento = (typeof TIPOS_DE_EVENTO)[number];
 
@@ -36,6 +38,8 @@ export const TIPOS_DESDE_NAVEGADOR: readonly TipoDeEvento[] = [
   'sinergia_calculada',
   'mapa_visto',
   'mapa_calculado',
+  'carta_elegida',
+  'carta_cta',
 ];
 
 const MAX_REGISTROS_POR_MINUTO = 200;

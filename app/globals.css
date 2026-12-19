@@ -92,3 +92,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .luma-fade-in { animation: none; }
 }
+
+/* Estrellitas que titilan detrás del título de /carta (solo CSS, sin JavaScript) */
+@keyframes luma-titila {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+.luma-estrella {
+  animation: luma-titila 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .luma-estrella { animation: none; opacity: 0.5; }
+}

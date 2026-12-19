@@ -29,6 +29,8 @@ const TIPOS_CON_FUENTE = new Set([
   'sinergia_calculada',
   'mapa_visto',
   'mapa_calculado',
+  'carta_elegida',
+  'carta_cta',
 ]);
 
 export function registrarEvento(type: string, metadata?: Record<string, unknown>): void {
