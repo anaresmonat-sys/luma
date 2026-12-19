@@ -172,7 +172,7 @@ export function ElegirCarta() {
                 {invertida ? ' invertida' : ''}
               </h2>
               <div className="mt-4" onClick={() => registrarEvento('carta_cta')}>
-                <CtaButton href={destino}>Que LUMA me la lea</CtaButton>
+                <CtaButton href={destino}>Ver mi lectura</CtaButton>
               </div>
               <p className="mt-2 text-[14px] leading-snug text-[var(--text-secondary)]">Tu primera lectura es gratis, sin tarjeta ni registro.</p>
             </motion.div>

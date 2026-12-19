@@ -205,21 +205,18 @@ export default function TarotPage() {
     }
   }, []);
 
-  // Carta elegida en tuluma.app/carta: llega como ?carta=<id>&inv=1 y se lee ESA carta (no otra sorteada).
-  const [cartaFija, setCartaFija] = useState<CartaExtraida | null>(null);
-
   useEffect(() => {
     setDelDia(leerCartaDelDiaGuardada());
     const llegada = new URLSearchParams(window.location.search);
+    // Carta elegida en tuluma.app/carta (?carta=<id>&inv=1): se lee ESA carta directamente, igual que «Carta del día».
     const carta = MAZO_TAROT.find((c) => c.id === llegada.get('carta'));
     const temaCarta = TIRADAS_TAROT.find((x) => x.id === 'carta-del-dia');
     if (carta && temaCarta) {
       borrarSesion(CLAVE_TIRADA_ABIERTA);
-      setCartaFija({ carta, invertida: llegada.get('inv') === '1' });
-      setTema(temaCarta);
-      setVista('pregunta');
-      setListo(true);
       window.history.replaceState(null, '', window.location.pathname);
+      setListo(true);
+      void sacarCartas(temaCarta, '', [{ carta, invertida: llegada.get('inv') === '1' }]);
+      setDesdeRitual(false);
       return;
     }
     // Continuidad: si salió a otra sección con una tirada abierta y vuelve, la encuentra tal cual.
@@ -285,7 +282,6 @@ export default function TarotPage() {
     setTema(null);
     setTirada(null);
     setPregunta('');
-    setCartaFija(null);
   }
 
   function elegirTema(t: TiradaTarot) {
@@ -612,20 +608,15 @@ export default function TarotPage() {
         {fondo}
         <CabeceraVolver titulo={tema.nombre} onVolver={volverALista} />
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mt-4 flex flex-1 flex-col">
-          {cartaFija && (
-            <div className="mb-3 flex justify-center">
-              <MiniCartaTirada imagen={cartaFija.carta.image} nombre={cartaFija.carta.nombre} invertida={cartaFija.invertida} />
-            </div>
-          )}
           <p className="text-center text-[22px] font-semibold leading-snug text-[var(--accent-lite)] [font-family:var(--font-display)]">
-            {cartaFija ? '¿Qué quieres preguntarle a tu carta?' : `¿Cuál es tu pregunta sobre ${tema.sobre}?`}
+            ¿Cuál es tu pregunta sobre {tema.sobre}?
           </p>
           <div className="mt-5 flex flex-1 flex-col rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--accent)_28%,transparent)] bg-[var(--surface-2)] p-3">
             <textarea
               value={pregunta}
               onChange={(e) => setPregunta(e.target.value.slice(0, MAX_PREGUNTA))}
               placeholder="Escribe aquí tu pregunta…"
-              aria-label={cartaFija ? 'Tu pregunta para la carta' : `Tu pregunta sobre ${tema.sobre}`}
+              aria-label={`Tu pregunta sobre ${tema.sobre}`}
               rows={4}
               className="min-h-24 w-full flex-1 resize-none bg-transparent text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
             />
@@ -636,13 +627,13 @@ export default function TarotPage() {
                 )}
           </div>
           <div className="mt-4">
-            <AppButton onClick={() => void sacarCartas(tema, pregunta.trim(), cartaFija ? [cartaFija] : undefined)} disabled={!pregunta.trim()}>
-              {cartaFija ? 'Leer mi carta' : 'Sacar mis cartas'}
+            <AppButton onClick={() => void sacarCartas(tema, pregunta.trim())} disabled={!pregunta.trim()}>
+              Sacar mis cartas
             </AppButton>
           </div>
           <button
             type="button"
-            onClick={() => void sacarCartas(tema, '', cartaFija ? [cartaFija] : undefined)}
+            onClick={() => void sacarCartas(tema, '')}
             className="mt-3 flex h-11 w-full items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_45%,transparent)] text-[13px] font-bold text-[var(--accent-lite)]"
           >
             Prefiero que hablen solo las cartas

@@ -10,7 +10,6 @@ import { CtaButton, Hairline } from '@/components/landing/ui';
 import { MedirVista } from '@/components/analitica/MedirVista';
 import { MarcarEntrada } from '@/components/carta/MarcarEntrada';
 import { ElegirCarta } from '@/components/carta/ElegirCarta';
-import { PasosCarta } from '@/components/carta/PasosCarta';
 
 export const metadata: Metadata = {
   title: 'Tu carta de hoy, gratis — LUMA',
@@ -69,16 +68,6 @@ export default function PaginaCarta() {
             <div className="mt-8">
               <ElegirCarta />
             </div>
-          </div>
-        </section>
-
-        <section className="bg-[var(--surface)] py-12 shadow-[var(--rim-section)]" aria-labelledby="como-funciona">
-          <div className="mx-auto w-full max-w-[640px] px-5">
-            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">Cómo funciona</p>
-            <h2 id="como-funciona" className="text-balance text-[26px] font-bold leading-[1.15] [font-family:var(--font-display)]">
-              Una lectura pensada para <span className="text-[var(--accent)]">lo que estás viviendo</span>
-            </h2>
-            <PasosCarta />
           </div>
         </section>
 

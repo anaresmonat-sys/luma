@@ -39,6 +39,9 @@ conciencia. SIN commitear ni publicar, espera «publica».
 (copia en %TEMP%\tarotDeck-reescrito.ts.bak) y la suavización; el mazo queda como el original. /carta ya NO muestra significados,
 explicaciones ni ejemplo: carta → nombre → «Que LUMA me la lea» (la lectura la escribe la app). En la app, la tirada de 1 carta ya no
 muestra la frase de palabras bajo la carta. Arreglado error de animación de la casilla de edad. PUBLICADA 19-dic (48f8fb4, verificada). Falta: una tirada real suya.
+🔁 19-dic (4º pedido: «en la app no dice que le preguntes a la carta… sigue el mismo proceso»): quitada la pantalla de pregunta y
+«Cómo funciona»; la carta elegida se lee DIRECTO como «Carta del día»; botón «Ver mi lectura». Probado, SIN commitear ni publicar.
+Alternativa a confirmar: llevar al ritual de la app (pregunta opcional + 3 cartas de 6), que es el proceso de la landing.
 📷 18-dic: ella QUITÓ la etiqueta ?f=instagram de su enlace de Instagram («larga y poco fiable»); ahora es tuluma.app plano.
 Se probó una dirección corta /ig y ella dijo NO (2): borrada, no existe. Instagram queda como tuluma.app plano (visitas de Instagram = «directo»).
 Análisis 18-dic: landing 88 vistas (muchas pruebas) → 2 inicios reales, ambos terminaron; los 25 inicios directos con 0 terminados desde el 30-nov parecen automáticos. TikTok: sin enlace hasta 1.000 seguidores (usar /tt).
